@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SənDən❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Nunito:wght@300;400;600&display=swap');
+:root {
+  --bg:#0c0f1a;--bg2:#111827;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);
+  --accent:#e8547a;--accent2:#ff8fa3;--blue:#4fc3f7;--gold:#f4c466;--white:#f5f0ff;
+  --text:#c9c0d8;--green:#4ade80;--radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--white);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;}
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+/* LOGIN */
+#login-screen{position:fixed;inset:0;z-index:1000;background:linear-gradient(160deg,#0c0f1a 0%,#1a0a14 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;}
+.login-title{font-family:'Dancing Script',cursive;font-size:3rem;color:var(--accent2);text-shadow:0 0 30px rgba(232,84,122,0.5);margin-bottom:8px;}
+.login-sub{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text);font-size:1rem;margin-bottom:40px;opacity:0.7;}
+.login-btn{width:100%;max-width:300px;padding:16px;border-radius:50px;border:none;font-family:'Dancing Script',cursive;font-size:1.3rem;cursor:pointer;margin-bottom:14px;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;}
+.btn-her{background:linear-gradient(135deg,#e8547a,#c2185b);color:white;box-shadow:0 4px 20px rgba(232,84,122,0.4);}
+.btn-o{background:linear-gradient(135deg,#4fc3f7,#1976d2);color:white;box-shadow:0 4px 20px rgba(79,195,247,0.4);}
+.login-btn:active{transform:scale(0.96);}
+
+/* APP */
+#app{display:none;position:relative;z-index:1;}
+.nav-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(17,24,39,0.95);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom,0px);}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 5px 8px;cursor:pointer;transition:all 0.2s;font-size:0.6rem;color:rgba(255,255,255,0.4);letter-spacing:0.5px;text-transform:uppercase;border:none;background:none;}
+.nav-item .nav-icon{font-size:1.4rem;margin-bottom:3px;transition:transform 0.2s;}
+.nav-item.active{color:var(--accent2);}
+.nav-item.active .nav-icon{transform:scale(1.2);}
+.page{display:none;min-height:100vh;padding:0 0 90px 0;}
+.page.active{display:block;}
+
+/* HOME */
+.home-hero{position:relative;text-align:center;padding:60px 20px 30px;overflow:hidden;}
+.home-hero::before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(232,84,122,0.15),transparent 70%);pointer-events:none;}
+.site-title{font-family:'Dancing Script',cursive;font-size:clamp(2.8rem,12vw,4.5rem);background:linear-gradient(135deg,#e8547a,#ff8fa3,#f4c466);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 20px rgba(232,84,122,0.4));line-height:1.1;}
+.since-badge{display:inline-block;margin-top:12px;padding:6px 18px;border:1px solid rgba(244,196,102,0.3);border-radius:50px;font-size:0.8rem;color:var(--gold);letter-spacing:1px;font-family:'Cormorant Garamond',serif;font-style:italic;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 16px 0;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 8px;text-align:center;}
+.stat-num{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--accent2);display:block;}
+.stat-label{font-size:0.6rem;color:var(--text);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;}
+
+/* SECTION */
+.section-header{display:flex;align-items:center;justify-content:space-between;padding:24px 16px 12px;}
+.section-title{font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--white);}
+.add-btn{background:var(--accent);border:none;border-radius:50px;color:white;font-size:0.75rem;padding:6px 14px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:600;transition:all 0.2s;}
+.add-btn:active{transform:scale(0.95);opacity:0.8;}
+
+/* GALLERY */
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:0 12px;}
+.photo-item{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--card);border:1px solid var(--border);}
+.photo-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s;}
+.photo-item:active img{transform:scale(1.03);}
+.photo-delete{position:absolute;top:6px;right:6px;background:rgba(0,0,0,0.6);border:none;border-radius:50%;width:28px;height:28px;color:white;font-size:0.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+
+/* DIARY */
+.diary-list{padding:0 16px;}
+.diary-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;position:relative;}
+.diary-date{font-size:0.7rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;font-family:'Cormorant Garamond',serif;}
+.diary-author{display:inline-block;font-size:0.65rem;padding:2px 10px;border-radius:50px;margin-bottom:8px;font-weight:600;}
+.author-her{background:rgba(232,84,122,0.2);color:var(--accent2);border:1px solid rgba(232,84,122,0.3);}
+.author-him{background:rgba(79,195,247,0.2);color:var(--blue);border:1px solid rgba(79,195,247,0.3);}
+.diary-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--white);line-height:1.6;}
+.diary-delete{position:absolute;top:10px;right:10px;background:none;border:none;color:rgba(255,255,255,0.2);font-size:0.9rem;cursor:pointer;}
+.fight-card{background:linear-gradient(135deg,rgba(249,115,22,0.1),rgba(232,84,122,0.1));border:1px solid rgba(249,115,22,0.25);}
+.fight-card .diary-date{color:#fb923c;}
+
+/* DATES */
+.dates-list{padding:0 16px;}
+.date-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 16px 16px 20px;margin-bottom:10px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;}
+.date-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;}
+.date-card.type-love::before{background:var(--accent);}
+.date-card.type-meet::before{background:var(--blue);}
+.date-card.type-fight::before{background:#f97316;}
+.date-card.type-other::before{background:var(--gold);}
+.date-emoji{font-size:1.8rem;flex-shrink:0;}
+.date-info{flex:1;}
+.date-title-text{font-family:'Dancing Script',cursive;font-size:1.1rem;color:var(--white);margin-bottom:2px;}
+.date-days{font-size:0.7rem;color:var(--text);}
+.date-days span{color:var(--gold);font-weight:600;}
+.date-delete{background:none;border:none;color:rgba(255,255,255,0.2);font-size:0.9rem;cursor:pointer;padding:4px;}
+
+/* MUSIC */
+.music-list{padding:0 16px;}
+.music-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;}
+.music-play-btn{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#c2185b);border:none;color:white;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 15px rgba(232,84,122,0.35);transition:all 0.2s;}
+.music-play-btn:active{transform:scale(0.92);}
+.music-play-btn.playing{background:linear-gradient(135deg,var(--gold),#e65100);}
+.music-info{flex:1;min-width:0;}
+.music-name{font-family:'Dancing Script',cursive;font-size:1.05rem;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px;}
+.music-progress{width:100%;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.music-progress-fill{height:100%;background:var(--accent);border-radius:2px;width:0%;transition:width 0.5s linear;}
+.music-delete{background:none;border:none;color:rgba(255,255,255,0.2);font-size:0.9rem;cursor:pointer;padding:4px;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#1a1f2e;border:1px solid var(--border);border-radius:28px 28px 0 0;padding:24px 20px 40px;width:100%;max-width:500px;animation:slideUp 0.3s ease;}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-title{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--white);text-align:center;margin-bottom:20px;}
+.modal-input{width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:14px;padding:14px 16px;color:var(--white);font-family:'Nunito',sans-serif;font-size:0.95rem;margin-bottom:12px;outline:none;transition:border-color 0.2s;}
+.modal-input:focus{border-color:var(--accent);}
+textarea.modal-input{min-height:100px;resize:vertical;}
+select.modal-input{cursor:pointer;}
+.modal-input option{background:#1a1f2e;}
+.modal-submit{width:100%;padding:16px;background:linear-gradient(135deg,var(--accent),#c2185b);border:none;border-radius:50px;color:white;font-family:'Dancing Script',cursive;font-size:1.3rem;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(232,84,122,0.35);}
+.modal-submit:active{transform:scale(0.97);}
+.modal-cancel{width:100%;padding:12px;background:none;border:1px solid var(--border);border-radius:50px;color:var(--text);font-family:'Nunito',sans-serif;font-size:0.9rem;cursor:pointer;margin-top:10px;}
+.file-upload-label{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:rgba(255,255,255,0.04);border:2px dashed rgba(255,255,255,0.15);border-radius:14px;color:var(--text);font-size:0.9rem;cursor:pointer;margin-bottom:12px;transition:all 0.2s;}
+.file-upload-label:active{border-color:var(--accent);color:var(--accent2);}
+input[type="file"]{display:none;}
+
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#000;font-weight:600;font-size:0.85rem;padding:10px 22px;border-radius:50px;z-index:999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* LOVE PILLS */
+.love-msg-section{padding:16px 16px 0;}
+.love-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;}
+.love-scroll::-webkit-scrollbar{display:none;}
+.love-pill{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;text-align:center;min-width:100px;}
+.love-pill-flag{font-size:1.4rem;display:block;margin-bottom:4px;}
+.love-pill-lang{font-size:0.55rem;color:var(--text);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.love-pill-text{font-family:'Dancing Script',cursive;font-size:1rem;color:var(--white);}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:40px 20px;color:var(--text);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;opacity:0.6;}
+.empty-icon{font-size:2.5rem;margin-bottom:10px;display:block;}
+
+/* UPLOAD PROGRESS */
+.upload-progress{width:100%;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;margin-bottom:12px;overflow:hidden;display:none;}
+.upload-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:3px;width:0%;transition:width 0.3s;}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-title">SənDən❤️</div>
+  <div class="login-sub">Yalnız bizim üçün...</div>
+  <button class="login-btn btn-her" onclick="login('her')"><span>🌹</span> Mən (Qız)</button>
+  <button class="login-btn btn-o" onclick="login('him')"><span>💙</span> Mən (Oğlan)</button>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div class="home-hero">
+      <div class="site-title">SənDən❤️</div>
+      <div class="since-badge" id="since-badge">Birlikdə 0 gün ❤️</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><span class="stat-num" id="stat-days">0</span><span class="stat-label">Gün</span></div>
+      <div class="stat-card"><span class="stat-num" id="stat-photos">0</span><span class="stat-label">Şəkil</span></div>
+      <div class="stat-card"><span class="stat-num" id="stat-diary">0</span><span class="stat-label">Qeyd</span></div>
+    </div>
+    <div class="love-msg-section">
+      <div class="section-header" style="padding-top:20px;"><div class="section-title">💌 Bütün Dillərdə</div></div>
+      <div class="love-scroll">
+        <div class="love-pill"><span class="love-pill-flag">🇦🇿</span><div class="love-pill-lang">Azərbaycanca</div><div class="love-pill-text">Səni sevirəm</div></div>
+        <div class="love-pill"><span class="love-pill-flag">🇹🇷</span><div class="love-pill-lang">Türkcə</div><div class="love-pill-text">Seni seviyorum</div></div>
+        <div class="love-pill"><span class="love-pill-flag">🇬🇧</span><div class="love-pill-lang">English</div><div class="love-pill-text">I love you</div></div>
+        <div class="love-pill"><span class="love-pill-flag">🇷🇺</span><div class="love-pill-lang">Русский</div><div class="love-pill-text">Я тебя люблю</div></div>
+        <div class="love-pill"><span class="love-pill-flag">🇫🇷</span><div class="love-pill-lang">Français</div><div class="love-pill-text">Je t'aime</div></div>
+        <div class="love-pill"><span class="love-pill-flag">🇮🇹</span><div class="love-pill-lang">Italiano</div><div class="love-pill-text">Ti amo</div></div>
+        <div class="love-pill"><span class="love-pill-flag">🇪🇸</span><div class="love-pill-lang">Español</div><div class="love-pill-text">Te quiero</div></div>
+        <div class="love-pill"><span class="love-pill-flag">🇩🇪</span><div class="love-pill-lang">Deutsch</div><div class="love-pill-text">Ich liebe dich</div></div>
+        <div class="love-pill"><span class="love-pill-flag">🇯🇵</span><div class="love-pill-lang">日本語</div><div class="love-pill-text">愛してる</div></div>
+        <div class="love-pill"><span class="love-pill-flag">🇰🇷</span><div class="love-pill-lang">한국어</div><div class="love-pill-text">사랑해</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div id="page-gallery" class="page">
+    <div class="section-header" style="padding-top:40px;">
+      <div class="section-title">📷 Şəkillərimiz</div>
+      <button class="add-btn" onclick="openModal('photo')">+ Əlavə et</button>
+    </div>
+    <div class="photo-grid" id="photo-grid"></div>
+  </div>
+
+  <!-- DIARY -->
+  <div id="page-diary" class="page">
+    <div class="section-header" style="padding-top:40px;">
+      <div class="section-title">📖 Gündəlik</div>
+      <button class="add-btn" onclick="openModal('diary')">+ Yaz</button>
+    </div>
+    <div class="diary-list" id="diary-list"></div>
+  </div>
+
+  <!-- DATES -->
+  <div id="page-dates" class="page">
+    <div class="section-header" style="padding-top:40px;">
+      <div class="section-title">📅 Tarixlərimiz</div>
+      <button class="add-btn" onclick="openModal('date')">+ Əlavə et</button>
+    </div>
+    <div class="dates-list" id="dates-list"></div>
+  </div>
+
+  <!-- MUSIC -->
+  <div id="page-music" class="page">
+    <div class="section-header" style="padding-top:40px;">
+      <div class="section-title">🎵 Musiqimiz</div>
+      <button class="add-btn" onclick="openModal('music')">+ Əlavə et</button>
+    </div>
+    <div class="music-list" id="music-list"></div>
+  </div>
+
+  <nav class="nav-bar">
+    <button class="nav-item active" onclick="showPage('home',this)"><span class="nav-icon">🏠</span>Ana</button>
+    <button class="nav-item" onclick="showPage('gallery',this)"><span class="nav-icon">📷</span>Şəkil</button>
+    <button class="nav-item" onclick="showPage('diary',this)"><span class="nav-icon">📖</span>Günlük</button>
+    <button class="nav-item" onclick="showPage('dates',this)"><span class="nav-icon">📅</span>Tarix</button>
+    <button class="nav-item" onclick="showPage('music',this)"><span class="nav-icon">🎵</span>Musiqi</button>
+  </nav>
+</div>
+
+<!-- MODALS -->
+<div id="modal-photo" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title">📷 Şəkil Əlavə Et</div>
+    <div class="upload-progress" id="photo-progress"><div class="upload-progress-fill" id="photo-progress-fill"></div></div>
+    <label class="file-upload-label" for="photo-file-input"><span>📁</span> Telefon yaddaşından şəkil seç</label>
+    <input type="file" id="photo-file-input" accept="image/*" multiple onchange="handlePhotoUpload(event)">
+    <button class="modal-cancel" onclick="closeModal('photo')">Ləğv et</button>
+  </div>
+</div>
+
+<div id="modal-diary" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title">📖 Qeyd Yaz</div>
+    <select class="modal-input" id="diary-type">
+      <option value="normal">💬 Normal gün</option>
+      <option value="fight">😤 Dalaşdıq</option>
+      <option value="special">⭐ Xüsusi an</option>
+    </select>
+    <textarea class="modal-input" id="diary-text" placeholder="Bu gün nə etdiniz?..."></textarea>
+    <button class="modal-submit" onclick="saveDiary()">Yadda saxla 💙</button>
+    <button class="modal-cancel" onclick="closeModal('diary')">Ləğv et</button>
+  </div>
+</div>
+
+<div id="modal-date" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title">📅 Tarix Əlavə Et</div>
+    <input class="modal-input" type="text" id="date-title" placeholder="Ad (məs: İlk görüş)">
+    <input class="modal-input" type="date" id="date-value">
+    <select class="modal-input" id="date-type">
+      <option value="love">❤️ Sevgi tarixi (başlanğıc)</option>
+      <option value="meet">💫 Görüş</option>
+      <option value="fight">😤 Dalaşıq günü</option>
+      <option value="other">⭐ Digər</option>
+    </select>
+    <button class="modal-submit" onclick="saveDate()">Saxla 💙</button>
+    <button class="modal-cancel" onclick="closeModal('date')">Ləğv et</button>
+  </div>
+</div>
+
+<div id="modal-music" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title">🎵 Musiqi Əlavə Et</div>
+    <div class="upload-progress" id="music-progress"><div class="upload-progress-fill" id="music-progress-fill"></div></div>
+    <label class="file-upload-label" for="music-file-input"><span>🎵</span> Telefon yaddaşından musiqi seç</label>
+    <input type="file" id="music-file-input" accept="audio/*" onchange="handleMusicUpload(event)">
+    <input class="modal-input" type="text" id="music-name" placeholder="Mahnı adı (isteğe bağlı)">
+    <button class="modal-cancel" onclick="closeModal('music')">Ləğv et</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDKKvaRumXCUYy5xY1fqZFoCtpxsAdbNXo",
+  authDomain: "senan-54d5c.firebaseapp.com",
+  projectId: "senan-54d5c",
+  storageBucket: "senan-54d5c.firebasestorage.app",
+  messagingSenderId: "896575805235",
+  appId: "1:896575805235:web:4b117aa472eb4a5f531046"
+};
+
+// Cloudinary config
+const CLOUD_NAME = "drlswzph2";
+const UPLOAD_PRESET = "sendennn";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+let currentUser = null;
+let audioPlayers = {};
+
+// STARS
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+function initStars(){stars=Array.from({length:150},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.2+0.2,phase:Math.random()*Math.PI*2,speed:Math.random()*0.008+0.003}));}
+function animStars(t){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(s=>{const a=0.2+0.7*Math.abs(Math.sin(s.phase+t*s.speed*0.001));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,180,200,${a})`;ctx.fill();});requestAnimationFrame(animStars);}
+window.addEventListener('resize',()=>{resizeCanvas();initStars();});
+resizeCanvas();initStars();requestAnimationFrame(animStars);
+
+// LOGIN
+window.login = function(who){
+  currentUser=who;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='block';
+  loadAll();
+}
+
+// NAV
+window.showPage = function(name,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  el.classList.add('active');
+}
+
+// MODAL
+window.openModal = function(type){document.getElementById('modal-'+type).classList.add('open');}
+window.closeModal = function(type){document.getElementById('modal-'+type).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});});
+
+// TOAST
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+function loadAll(){loadPhotos();loadDiary();loadDates();loadMusic();}
+
+// CLOUDINARY UPLOAD
+async function uploadToCloudinary(file, onProgress){
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', UPLOAD_PRESET);
+  
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    const resourceType = file.type.startsWith('audio') ? 'video' : 'image';
+    xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${resourceType}/upload`);
+    xhr.upload.onprogress = (e) => {
+      if(e.lengthComputable && onProgress) onProgress(Math.round((e.loaded/e.total)*100));
+    };
+    xhr.onload = () => {
+      if(xhr.status === 200){
+        resolve(JSON.parse(xhr.responseText));
+      } else {
+        reject(new Error('Upload failed: ' + xhr.responseText));
+      }
+    };
+    xhr.onerror = () => reject(new Error('Network error'));
+    xhr.send(formData);
+  });
+}
+
+// PHOTOS
+window.handlePhotoUpload = async function(e){
+  const files = Array.from(e.target.files);
+  if(!files.length) return;
+  const progressBar = document.getElementById('photo-progress');
+  const progressFill = document.getElementById('photo-progress-fill');
+  progressBar.style.display = 'block';
+  
+  for(const file of files){
+    try {
+      toast('Yüklənir... ⏳');
+      const result = await uploadToCloudinary(file, (pct) => {
+        progressFill.style.width = pct + '%';
+      });
+      await addDoc(collection(db,'photos'),{
+        url: result.secure_url,
+        publicId: result.public_id,
+        createdAt: Date.now(),
+        uploadedBy: currentUser
+      });
+    } catch(err) {
+      toast('❌ Xəta: ' + err.message);
+      console.error(err);
+    }
+  }
+  progressBar.style.display = 'none';
+  progressFill.style.width = '0%';
+  document.getElementById('photo-file-input').value = '';
+  closeModal('photo');
+  loadPhotos();
+  toast('✅ Şəkil əlavə edildi!');
+}
+
+async function loadPhotos(){
+  const q = query(collection(db,'photos'),orderBy('createdAt','desc'));
+  const snap = await getDocs(q);
+  const grid = document.getElementById('photo-grid');
+  grid.innerHTML = '';
+  if(snap.empty){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><span class="empty-icon">📷</span>Hələ şəkil yoxdur</div>';document.getElementById('stat-photos').textContent=0;return;}
+  snap.forEach(d=>{
+    const data=d.data();
+    const div=document.createElement('div');
+    div.className='photo-item';
+    div.innerHTML=`<img src="${data.url}" loading="lazy"><button class="photo-delete" onclick="deletePhoto('${d.id}','${data.publicId}')">✕</button>`;
+    grid.appendChild(div);
+  });
+  document.getElementById('stat-photos').textContent=snap.size;
+}
+
+window.deletePhoto = async function(id, publicId){
+  if(!confirm('Bu şəkli silib?')) return;
+  await deleteDoc(doc(db,'photos',id));
+  loadPhotos();toast('🗑️ Silindi');
+}
+
+// DIARY
+window.saveDiary = async function(){
+  const text=document.getElementById('diary-text').value.trim();
+  const type=document.getElementById('diary-type').value;
+  if(!text) return;
+  await addDoc(collection(db,'diary'),{
+    text,type,author:currentUser,createdAt:Date.now(),
+    date:new Date().toLocaleDateString('az-AZ',{day:'2-digit',month:'long',year:'numeric'})
+  });
+  document.getElementById('diary-text').value='';
+  closeModal('diary');loadDiary();toast('✅ Qeyd saxlandı!');
+}
+
+async function loadDiary(){
+  const q=query(collection(db,'diary'),orderBy('createdAt','desc'));
+  const snap=await getDocs(q);
+  const list=document.getElementById('diary-list');
+  list.innerHTML='';
+  if(snap.empty){list.innerHTML='<div class="empty-state"><span class="empty-icon">📖</span>Hələ qeyd yoxdur</div>';document.getElementById('stat-diary').textContent=0;return;}
+  snap.forEach(d=>{
+    const data=d.data();
+    const isFight=data.type==='fight';
+    const authorLabel=data.author==='her'?'<span class="diary-author author-her">🌹 Qız</span>':'<span class="diary-author author-him">💙 Oğlan</span>';
+    const div=document.createElement('div');
+    div.className=isFight?'diary-card fight-card':'diary-card';
+    div.innerHTML=`<div class="diary-date">${data.date||''} ${data.type==='fight'?'😤':data.type==='special'?'⭐':''}</div>${authorLabel}<div class="diary-text">${data.text}</div><button class="diary-delete" onclick="deleteDiary('${d.id}')">✕</button>`;
+    list.appendChild(div);
+  });
+  document.getElementById('stat-diary').textContent=snap.size;
+}
+
+window.deleteDiary = async function(id){
+  if(!confirm('Bu qeydi silib?')) return;
+  await deleteDoc(doc(db,'diary',id));loadDiary();toast('🗑️ Silindi');
+}
+
+// DATES
+window.saveDate = async function(){
+  const title=document.getElementById('date-title').value.trim();
+  const value=document.getElementById('date-value').value;
+  const type=document.getElementById('date-type').value;
+  if(!title||!value) return;
+  await addDoc(collection(db,'dates'),{title,value,type,createdAt:Date.now()});
+  document.getElementById('date-title').value='';
+  closeModal('date');loadDates();toast('✅ Tarix əlavə edildi!');
+}
+
+function daysDiff(dateStr){return Math.floor((new Date()-new Date(dateStr))/(1000*60*60*24));}
+
+async function loadDates(){
+  const q=query(collection(db,'dates'),orderBy('createdAt','asc'));
+  const snap=await getDocs(q);
+  const list=document.getElementById('dates-list');
+  list.innerHTML='';
+  const typeEmoji={love:'❤️',meet:'💫',fight:'😤',other:'⭐'};
+  const typeLabel={love:'Birlikdəyik',meet:'Görüşdük',fight:'Dalaşdıq',other:'Xüsusi gün'};
+  if(snap.empty){list.innerHTML='<div class="empty-state"><span class="empty-icon">📅</span>Hələ tarix yoxdur</div>';return;}
+  snap.forEach(d=>{
+    const data=d.data();
+    const days=daysDiff(data.value);
+    const div=document.createElement('div');
+    div.className=`date-card type-${data.type}`;
+    div.innerHTML=`<div class="date-emoji">${typeEmoji[data.type]||'⭐'}</div><div class="date-info"><div class="date-title-text">${data.title}</div><div class="date-days">${typeLabel[data.type]||''}: <span>${Math.abs(days)} gün</span> ${days>=0?'keçdi':'qaldı'}</div></div><button class="date-delete" onclick="deleteDate('${d.id}')">✕</button>`;
+    list.appendChild(div);
+    if(data.type==='love'){
+      document.getElementById('since-badge').textContent=`Birlikdə ${days} gün ❤️`;
+      document.getElementById('stat-days').textContent=days;
+    }
+  });
+}
+
+window.deleteDate = async function(id){
+  if(!confirm('Bu tarixi silib?')) return;
+  await deleteDoc(doc(db,'dates',id));loadDates();toast('🗑️ Silindi');
+}
+
+// MUSIC
+window.handleMusicUpload = async function(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  const name=document.getElementById('music-name').value.trim()||file.name.replace(/\.[^.]+$/,'');
+  const progressBar=document.getElementById('music-progress');
+  const progressFill=document.getElementById('music-progress-fill');
+  progressBar.style.display='block';
+  try {
+    toast('Musiqi yüklənir... ⏳');
+    const result=await uploadToCloudinary(file,(pct)=>{progressFill.style.width=pct+'%';});
+    await addDoc(collection(db,'music'),{name,url:result.secure_url,publicId:result.public_id,createdAt:Date.now()});
+    document.getElementById('music-name').value='';
+    closeModal('music');loadMusic();toast('✅ Musiqi əlavə edildi!');
+  } catch(err){
+    toast('❌ Xəta: '+err.message);console.error(err);
+  }
+  progressBar.style.display='none';progressFill.style.width='0%';
+}
+
+async function loadMusic(){
+  const q=query(collection(db,'music'),orderBy('createdAt','desc'));
+  const snap=await getDocs(q);
+  const list=document.getElementById('music-list');
+  list.innerHTML='';
+  if(snap.empty){list.innerHTML='<div class="empty-state"><span class="empty-icon">🎵</span>Hələ musiqi yoxdur</div>';return;}
+  snap.forEach(d=>{
+    const data=d.data();
+    const audio=new Audio(data.url);
+    audioPlayers[d.id]=audio;
+    const div=document.createElement('div');
+    div.className='music-card';
+    div.innerHTML=`<button class="music-play-btn" id="play-${d.id}" onclick="togglePlay('${d.id}')">▶</button><div class="music-info"><div class="music-name">${data.name}</div><div class="music-progress"><div class="music-progress-fill" id="prog-${d.id}"></div></div></div><button class="music-delete" onclick="deleteMusic('${d.id}')">✕</button>`;
+    list.appendChild(div);
+    audio.addEventListener('timeupdate',()=>{if(audio.duration){const el=document.getElementById('prog-'+d.id);if(el)el.style.width=(audio.currentTime/audio.duration*100)+'%';}});
+    audio.addEventListener('ended',()=>{const btn=document.getElementById('play-'+d.id);if(btn){btn.textContent='▶';btn.classList.remove('playing');}});
+  });
+}
+
+window.togglePlay = function(id){
+  const audio=audioPlayers[id];if(!audio)return;
+  Object.entries(audioPlayers).forEach(([k,a])=>{if(k!==id&&!a.paused){a.pause();const btn=document.getElementById('play-'+k);if(btn){btn.textContent='▶';btn.classList.remove('playing');}}});
+  const btn=document.getElementById('play-'+id);
+  if(audio.paused){audio.play();btn.textContent='⏸';btn.classList.add('playing');}
+  else{audio.pause();btn.textContent='▶';btn.classList.remove('playing');}
+}
+
+window.deleteMusic = async function(id){
+  if(!confirm('Bu musiqini silib?')) return;
+  if(audioPlayers[id]){audioPlayers[id].pause();delete audioPlayers[id];}
+  await deleteDoc(doc(db,'music',id));loadMusic();toast('🗑️ Silindi');
+}
+</script>
+</body>
+</html>
